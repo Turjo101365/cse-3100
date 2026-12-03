@@ -1,3 +1,50 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.svg">
+  <img alt="CSE-3100: Web application development with DevOps — Purrfect Adoption." src="docs/brand/banner-light.svg" width="100%">
+</picture>
+
+**My fork of the CSE-3100 course repository (Web Application Development with DevOps, AUST).** It holds lecture and assignment code, including the *Purrfect Adoption* debugging challenge: a deliberately broken React cat-adoption site to fix and extend with breed fields, filters and new pages.
+
+![React: 18](https://img.shields.io/badge/React-18-1F1214?logo=react) ![Vite: build](https://img.shields.io/badge/Vite-build-1F1214?logo=vite) ![Netlify: deploy](https://img.shields.io/badge/Netlify-deploy-1F1214?logo=netlify)
+
+|  |  |
+| --- | --- |
+| **Course** | CSE-3100 · Web application development with DevOps · AUST |
+| **Repository** | https://github.com/Turjo101365/cse-3100 |
+
+**Contents:** [In 30 seconds](#in-30-seconds) · [Quick start](#quick-start) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+
+## In 30 seconds
+
+- **What it is.** Course material and assignments, one branch per lecture or assignment.
+- **The assignment.** Fix the layout, routing, data fetching and rendering of *Purrfect Adoption*, then add breed, filters, About and Contact pages.
+- **Stack.** React 18, React Router 6, Vite; Netlify build config.
+- **How to use it.** `git checkout <branch-name>` to switch between lectures and assignments.
+
+## Quick start
+
+```bash
+npm install
+npm run dev
+```
+
+## Team
+
+| Name | Role | GitHub |
+| --- | --- | --- |
+| Tanmoy Chowdhury Turjo | Student | [@Turjo101365](https://github.com/Turjo101365) |
+
+## Licence
+
+No licence file has been added yet; all rights reserved by the authors until one is.
+
+## Full technical documentation
+
+The complete original write-up — architecture, API reference, configuration and design notes — is kept below unchanged.
+
+<details>
+<summary><b>Open the full documentation</b></summary>
+
 # CSE-3100: Web application development with DevOps
 
 ### Marks distribution
@@ -114,3 +161,9 @@ The task is to add the following features to the cat adoption website demonstrat
 *   Make the site look "Purrfect" again!
 
 Good luck! 🐱
+
+</details>
+
+---
+
+<p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
