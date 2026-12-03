@@ -12,7 +12,7 @@
 | **Course** | CSE-3100 · Web application development with DevOps · AUST |
 | **Repository** | https://github.com/Turjo101365/cse-3100 |
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [Quick start](#quick-start) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+**Contents:** [In 30 seconds](#in-30-seconds) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
 
 ## In 30 seconds
 
@@ -20,6 +20,15 @@
 - **The assignment.** Fix the layout, routing, data fetching and rendering of *Purrfect Adoption*, then add breed, filters, About and Contact pages.
 - **Stack.** React 18, React Router 6, Vite; Netlify build config.
 - **How to use it.** `git checkout <branch-name>` to switch between lectures and assignments.
+
+## Screenshots
+
+Every page, one picture each. Captured from a local run of the `assignment-1-124` branch, with `<BrowserRouter>` wrapped around `<App />` (both branches currently leave it out).
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/available-cats.webp" alt="Available cats"><br><sub><b>Available cats</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="About"><br><sub><b>About</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/contact.webp" alt="Contact"><br><sub><b>Contact</b></sub></td></tr>
+</table>
 
 ## Quick start
 
