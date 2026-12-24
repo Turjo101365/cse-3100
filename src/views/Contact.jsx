@@ -13,10 +13,12 @@ export default function Contact() {
     setFormData({ ...formData, [name]: value });
   };
 
+  const [thanks, setThanks] = useState("");
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    // For now, just show an alert. Later, connect to backend or email API.
-    alert(`Message sent!\nName: ${formData.name}\nEmail: ${formData.email}`);
+    // There is no backend yet, so say so instead of claiming the message was sent.
+    setThanks(`Thank you, ${formData.name.trim()}. This demo does not send messages yet.`);
     setFormData({ name: "", phone: "", email: "", message: "" });
   };
 
@@ -30,9 +32,10 @@ export default function Contact() {
 
       <form className="contact-form" onSubmit={handleSubmit}>
         <div className="form-group mb-3">
-          <label>Name</label>
+          <label htmlFor="contact-name">Name</label>
           <input
             type="text"
+            id="contact-name"
             name="name"
             placeholder="Enter your name"
             value={formData.name}
@@ -43,9 +46,10 @@ export default function Contact() {
         </div>
 
         <div className="form-group mb-3">
-          <label>Phone</label>
+          <label htmlFor="contact-phone">Phone</label>
           <input
             type="tel"
+            id="contact-phone"
             name="phone"
             placeholder="Enter your phone number"
             value={formData.phone}
@@ -55,9 +59,10 @@ export default function Contact() {
         </div>
 
         <div className="form-group mb-3">
-          <label>Email</label>
+          <label htmlFor="contact-email">Email</label>
           <input
             type="email"
+            id="contact-email"
             name="email"
             placeholder="Enter your email"
             value={formData.email}
@@ -68,11 +73,13 @@ export default function Contact() {
         </div>
 
         <div className="form-group mb-3">
-          <label>Message</label>
+          <label htmlFor="contact-message">Message</label>
           <textarea
+            id="contact-message"
             name="message"
             placeholder="Write your message here..."
             rows="4"
+            required
             value={formData.message}
             onChange={handleChange}
             className="form-control"
@@ -84,6 +91,11 @@ export default function Contact() {
             Send Message
           </button>
         </div>
+        {thanks && (
+          <p className="alert alert-info mt-3 mb-0" role="status">
+            {thanks}
+          </p>
+        )}
       </form>
     </div>
   );
