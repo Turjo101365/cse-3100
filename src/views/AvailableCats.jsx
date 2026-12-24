@@ -1,30 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { cats as catsData } from "../data/cats";
+import React, { useState } from "react";
+import { cats } from "../data/cats";
+import { breedsOf, filterCats } from "../data/filterCats";
+
+const breeds = breedsOf(cats);
 
 export default function AvailableCats() {
-  const [cats] = useState(catsData);
-  const [breeds, setBreeds] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedBreed, setSelectedBreed] = useState("");
-
-  useEffect(() => {
-    const staticBreeds = [
-      { id: "abys", name: "Abyssinian" },
-      { id: "beng", name: "Bengal" },
-      { id: "birm", name: "Birman" },
-      { id: "bsho", name: "British Shorthair" },
-      { id: "pers", name: "Persian" },
-      { id: "siam", name: "Siamese" },
-      { id: "sphy", name: "Sphynx" },
-      { id: "pete", name: "Peterbald" }
-    ];
-    setBreeds(staticBreeds);
-  }, []);
-
-  const filteredCats = cats.filter(cat =>
-    cat.name.toLowerCase().includes(search.toLowerCase()) &&
-    (selectedBreed === "" || cat.breed === selectedBreed)
-  );
+  const filteredCats = filterCats(cats, { search, breed: selectedBreed });
 
   return (
     <div className="container my-5">
@@ -33,30 +16,33 @@ export default function AvailableCats() {
       {/* Filters */}
       <div className="d-flex gap-2 justify-content-center mb-4 flex-wrap">
         <select
-          className="form-select"
+          className="form-select w-auto"
+          aria-label="Breed"
           value={selectedBreed}
           onChange={(e) => setSelectedBreed(e.target.value)}
         >
           <option value="">All Breeds</option>
-          {breeds.map(breed => (
-            <option key={breed.id} value={breed.name}>{breed.name}</option>
+          {breeds.map((breed) => (
+            <option key={breed} value={breed}>{breed}</option>
           ))}
         </select>
 
         <input
-          type="text"
-          className="form-control"
+          type="search"
+          className="form-control w-auto"
+          aria-label="Search by name"
           placeholder="Search by name"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-
-        <button className="btn btn-primary" onClick={() => {}}>
-          Search
-        </button>
       </div>
 
       <hr />
+      <p className="text-center text-muted" role="status">
+        {filteredCats.length === 0
+          ? "No cats match. Try another name or breed."
+          : `${filteredCats.length} of ${cats.length} cats`}
+      </p>
 
       {/* Cat cards */}
       <div className="row">
