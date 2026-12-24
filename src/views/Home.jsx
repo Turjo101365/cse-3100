@@ -1,27 +1,5 @@
 import React from "react";
-
-const featuredCats = [
-  {
-    name: "Bob Doe",
-    age: "3 months",
-    image: "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg",
-  },
-  {
-    name: "Mittens",
-    age: "2 months",
-    image: "https://cdn2.thecatapi.com/images/J2PmlIizw.jpg",
-  },
-  {
-    name: "Shadow",
-    age: "5 months",
-    image: "https://cdn2.thecatapi.com/images/MTY3ODMzNQ.jpg",
-  },
-  {
-    name: "Luna",
-    age: "1 month",
-    image: "https://cdn2.thecatapi.com/images/MjA1ODg5Ng.jpg",
-  },
-];
+import { featuredCats } from "../data/cats";
 
 export default function Home() {
   return (
@@ -41,8 +19,8 @@ export default function Home() {
         <h2 className="text-center mb-4">Featured Cats</h2>
 
         <div className="row">
-          {featuredCats.map((cat, index) => (
-            <div key={index} className="col-md-3 col-sm-6 mb-4">
+          {featuredCats.map((cat) => (
+            <div key={cat.id} className="col-md-3 col-sm-6 mb-4">
               <div className="featured-card card h-100">
                 <img
                   src={cat.image}

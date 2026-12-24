@@ -1,19 +1,5 @@
 import React, { useEffect, useState } from "react";
-
-const catsData = [
-  { name: "Whiskers", age: 2, breed: "Persian", image: "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg" },
-  { name: "Mittens", age: 1, breed: "Bengal", image: "https://cdn2.thecatapi.com/images/J2PmlIizw.jpg" },
-  { name: "Shadow", age: 3, breed: "Siamese", image: "https://cdn2.thecatapi.com/images/MTY3ODMzNQ.jpg" },
-  { name: "Pumpkin", age: 2, breed: "British Shorthair", image: "https://cdn2.thecatapi.com/images/MjA1ODg5Ng.jpg" },
-  { name: "Luna", age: 1, breed: "Sphynx", image: "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg" },
-  { name: "Oliver", age: 4, breed: "Peterbald", image: "https://cdn2.thecatapi.com/images/J2PmlIizw.jpg" },
-  { name: "Bella", age: 2, breed: "Birman", image: "https://cdn2.thecatapi.com/images/MTY3ODMzNQ.jpg" },
-  { name: "Leo", age: 3, breed: "Abyssinian", image: "https://cdn2.thecatapi.com/images/MjA1ODg5Ng.jpg" },
-  { name: "Milo", age: 1, breed: "Persian", image: "https://cdn2.thecatapi.com/images/0XYvRd7oD.jpg" },
-  { name: "Simba", age: 2, breed: "Bengal", image: "https://cdn2.thecatapi.com/images/J2PmlIizw.jpg" },
-  { name: "Nala", age: 3, breed: "Siamese", image: "https://cdn2.thecatapi.com/images/MTY3ODMzNQ.jpg" },
-  { name: "Coco", age: 1, breed: "Sphynx", image: "https://cdn2.thecatapi.com/images/MjA1ODg5Ng.jpg" }
-];
+import { cats as catsData } from "../data/cats";
 
 export default function AvailableCats() {
   const [cats] = useState(catsData);
@@ -74,8 +60,8 @@ export default function AvailableCats() {
 
       {/* Cat cards */}
       <div className="row">
-        {filteredCats.map((cat, i) => (
-          <div key={i} className="col-md-3 col-sm-6 mb-4">
+        {filteredCats.map((cat) => (
+          <div key={cat.id} className="col-md-3 col-sm-6 mb-4">
             <div className="card h-100">
               <img src={cat.image} alt={cat.name} className="card-img-top" />
               <div className="card-body text-center">
