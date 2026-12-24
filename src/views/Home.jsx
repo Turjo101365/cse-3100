@@ -1,4 +1,3 @@
-import React from "react";
 import { featuredCats } from "../data/cats";
 
 export default function Home() {
