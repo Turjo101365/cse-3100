@@ -1,13 +1,21 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { cats } from "../data/cats";
 import { breedsOf, filterCats } from "../data/filterCats";
 
 const breeds = breedsOf(cats);
 
 export default function AvailableCats() {
-  const [search, setSearch] = useState("");
-  const [selectedBreed, setSelectedBreed] = useState("");
+  // The filters live in the address, so a filtered list can be shared and survives a reload.
+  const [params, setParams] = useSearchParams();
+  const search = params.get("q") ?? "";
+  const selectedBreed = params.get("breed") ?? "";
+  const setFilter = (name, value) =>
+    setParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set(name, value);
+      else next.delete(name);
+      return next;
+    }, { replace: true });
   const filteredCats = filterCats(cats, { search, breed: selectedBreed });
 
   return (
@@ -20,7 +28,7 @@ export default function AvailableCats() {
           className="form-select w-auto"
           aria-label="Breed"
           value={selectedBreed}
-          onChange={(e) => setSelectedBreed(e.target.value)}
+          onChange={(e) => setFilter("breed", e.target.value)}
         >
           <option value="">All Breeds</option>
           {breeds.map((breed) => (
@@ -34,7 +42,7 @@ export default function AvailableCats() {
           aria-label="Search by name"
           placeholder="Search by name"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => setFilter("q", e.target.value)}
         />
       </div>
 
@@ -43,6 +51,11 @@ export default function AvailableCats() {
         {filteredCats.length === 0
           ? "No cats match. Try another name or breed."
           : `${filteredCats.length} of ${cats.length} cats`}
+        {(search || selectedBreed) && (
+          <button type="button" className="btn btn-link btn-sm" onClick={() => setParams({}, { replace: true })}>
+            Clear filters
+          </button>
+        )}
       </p>
 
       {/* Cat cards */}
