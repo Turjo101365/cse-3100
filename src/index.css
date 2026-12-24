@@ -238,7 +238,9 @@ section h2 {
    CONTACT PAGE
 ===================== */
 .contact-form {
-  width: 320px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
 }
 
 .contact-form label {
