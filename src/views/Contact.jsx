@@ -1,11 +1,15 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { cats } from "../data/cats";
+import { adoptionMessage } from "../data/adoption";
 
 export default function Contact() {
+  const [params] = useSearchParams();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
     email: "",
-    message: "",
+    message: adoptionMessage(cats, params.get("cat")),
   });
 
   const handleChange = (e) => {

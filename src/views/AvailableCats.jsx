@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { cats } from "../data/cats";
 import { breedsOf, filterCats } from "../data/filterCats";
 
@@ -54,9 +55,9 @@ export default function AvailableCats() {
                 <h5 className="card-title">{cat.name}</h5>
                 <p className="card-text">Age: {cat.age}</p>
                 <p className="card-text">Breed: {cat.breed}</p>
-                <button className="btn btn-outline-primary" onClick={() => alert(`You clicked on ${cat.name}`)}>
+                <Link to={`/contact?cat=${cat.id}`} className="btn btn-outline-primary" aria-label={`Adopt ${cat.name}`}>
                   Adopt Me
-                </button>
+                </Link>
               </div>
             </div>
           </div>
