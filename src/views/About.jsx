@@ -5,7 +5,7 @@ export default function About() {
     {
       name: "Bob Doe",
       role: "Director",
-      image: "https://images.unsplash.com/photo-1595433562696-19b9c1f2b7f4",
+      image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba",
     },
     {
       name: "Alice Smith",
