@@ -56,7 +56,7 @@ One rule holds everywhere: **fix the existing code, do not rewrite it from scrat
 
 ## Screenshots
 
-Every page, one picture each. Captured from a local run of the `assignment-1-124` branch, with `<BrowserRouter>` wrapped around `<App />` (both branches currently leave it out).
+Every page, one picture each, captured from a production build of `master`.
 
 <table>
 <tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/available-cats.webp" alt="Available cats"><br><sub><b>Available cats</b></sub></td></tr>
@@ -83,6 +83,7 @@ flowchart LR
 | `src/views/Home.jsx` | Featured cats |
 | `src/views/AvailableCats.jsx` | Cat list, breed filter and search |
 | `src/views/About.jsx`, `Contact.jsx` | New pages |
+| `src/data/cats.js`, `filterCats.js` | Sample cats, search and breed filter (with tests) |
 | `src/index.css` | Layout and styles |
 | `.github/workflows/deploy.yml`, `netlify.toml` | GitHub Pages workflow and Netlify build config |
 
@@ -106,6 +107,8 @@ Course marks: attendance 20 %, assignment 10 %, proposal 5 %, two project checkp
 npm install
 npm run dev
 npm run build    # production build in dist/
+npm test         # Vitest
+npm run lint     # ESLint
 ```
 
 ## Deploy
@@ -118,7 +121,7 @@ npm run build    # production build in dist/
 ## Limitations
 
 - Coursework: the cat data is a fixed sample list with images from TheCatAPI CDN.
-- The screenshots were taken from the `assignment-1-124` branch with `<BrowserRouter>` added around `<App />`; `master` already routes `/`, `/about`, `/available-cats` and `/contact`.
+- The contact form has no backend: it thanks the visitor but sends nothing. The photos are examples, not the exact breeds.
 
 ## Credits
 
